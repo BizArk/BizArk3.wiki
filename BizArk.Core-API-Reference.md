@@ -3,8 +3,8 @@ BizArk.Core contains classes to help build line-of-business applications.
 [![NuGet](https://img.shields.io/nuget/v/BizArk.Core.svg)](https://www.nuget.org/packages/BizArk.Core)
 
 ## BizArk.Core
-* **Application** - Provides easy access to information about the currently running application.
-* **ClassFactory** - A simple but extensible class factory. Used by BizArk to create some internal objects.
+* **[Application](BizArk.Core.Application)** - Provides easy access to information about the currently running application.
+* **[ClassFactory](BizArk.Core.ClassFactory)** - A simple but extensible class factory. Used by BizArk to create some internal objects.
 
 ## BizArk.Core.Collections
 * **HashList** - Represents a generic collection of key/value pairs. The enumerator returns the values in the order assigned.
