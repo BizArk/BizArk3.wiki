@@ -1,1 +1,0 @@
-BizArk.Core contains classes to help build line-of-business applications.
