@@ -1,4 +1,4 @@
-[Back to BizArk.Core](BizArk.Core)
+[Back to BizArk.Core API Reference](BizArk.Core-API-Reference)
 
 Provides easy access to information about the currently running application.
 
