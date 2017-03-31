@@ -1,3 +1,5 @@
+[Back to BizArk.Core](BizArk.Core)
+
 Provides easy access to information about the currently running application.
 
 ## Static Properties
