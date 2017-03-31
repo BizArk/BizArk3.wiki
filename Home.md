@@ -18,5 +18,5 @@ All of the documentation for BizArk is here in the GitHub wiki. A reasonable att
 
 ## Bug Reports
 
-If you find an issue in the libraries, please create an issue. This project is an all-volunteer effort, so there isn't any guarantee how long it will take to fix. Perhaps the quickest way to resolve a problem is to submit a pull request. At the very least, if you can submit a unit test that exposes the problem, that will definitely help in getting it resolved quickly.
+If you find an issue in the libraries, please create an [issue](https://github.com/BizArk/BizArk3/issues). This project is an all-volunteer effort, so there isn't any guarantee how long it will take to fix. Perhaps the quickest way to resolve a problem is to submit a pull request. At the very least, if you can submit a unit test that exposes the problem, that will definitely help in getting it resolved quickly.
 
