@@ -5,22 +5,20 @@ BizArk.Core contains classes to help build line-of-business applications.
 ## BizArk.Core
 * **[Application](BizArk.Core.Application)** - Provides easy access to information about the currently running application.
 * **[ClassFactory](BizArk.Core.ClassFactory)** - A simple but extensible class factory. Used by BizArk to create some internal objects.
+* **[ConvertEx](BizArk.Core.ConvertEx)** - This class provides the ability to convert types beyond what is provided by System.Convert.
 
 ## BizArk.Core.Collections
-* **HashList** - Represents a generic collection of key/value pairs. The enumerator returns the values in the order assigned.
-
-## BizArk.Core.Convert
-* **ConvertEx** - This class provides the ability to convert types beyond what is provided by System.Convert.
+* **[HashList](BizArk.Core.Collections.HashList)** - Represents a generic collection of key/value pairs. The enumerator returns the values in the order assigned.
 
 ## BizArk.Core.Convert.Strategies
-* **IConvertStrategy** - Interface used to convert a value from one type to another.
+* **[IConvertStrategy](BizArk.Core.Convert.Strategies.IConvertStrategy)** - Interface used to convert a value from one type to another.
 
 ## BizArk.Core.Data
-* **BaField** - Contains the value and other information about a field.
-* **BaFieldList** - List of BizArk fields.
-* **BaObject** - An object that can be used as dynamic. Provides a property bag implementation as well as keeps track of what fields are modified for efficient updates.
-* **BaObjectOptions** - Options for the BaObject.
-* **BaValidatorList** - List of validation attributes for validating BaFields.
+* **[BaField](BizArk.Core.Data.BaField)** - Contains the value and other information about a field.
+* **[BaFieldList](BizArk.Core.Data.BaFieldList)** - List of BizArk fields.
+* **[BaObject](BizArk.Core.Data.BaObject)** - An object that can be used as dynamic. Provides a property bag implementation as well as keeps track of what fields are modified for efficient updates.
+* **[BaObjectOptions](BizArk.Core.Data.BaObjectOptions)** - Options for the BaObject.
+* **[BaValidatorList](BizArk.Core.Data.BaValidatorList)** - List of validation attributes for validating BaFields.
 
 ## BizArk.Core.DataAnnotations
 * **CustomAttribute** - Allows for custom validation without having to implement a validation attribute.
