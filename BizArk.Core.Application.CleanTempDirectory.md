@@ -2,4 +2,4 @@
 
 Removes the temp directory for this application.
 
-Uses FileEx.RemoveDirectory() to remove the directory returned by GetTempPath(). This method will not fail if files or the directory cannot be deleted. It will simply remove everything it can and ignore the ones that it can't.
+Uses FileEx.RemoveDirectory() to remove the directory returned by [GetTempPath()](BizArk.Core.Application.GetTempPath). This method will not fail if files or the directory cannot be deleted. It will simply remove everything it can and ignore the ones that it can't.
