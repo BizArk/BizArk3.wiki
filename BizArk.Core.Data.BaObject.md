@@ -15,8 +15,8 @@ BaObject also supports data validation. When created from a database object (suc
 * `INotifyPropertyChanged` - Provides an event to notify when a field changes value.
 
 ## Constructors
-* [`public BaObject(bool strict, object schema = null)`](BizArk.Core.Data.BaObject.ctor) - Creates a new instance of BaObject.
-* [`public BaObject(BaObjectOptions options = null)`](BizArk.Core.Data.BaObject.ctor) - Creates a new instance of BaObject.
+* [`public BaObject(bool strict, object schema = null)`](BizArk.Core.Data.BaObject.ctor)
+* [`public BaObject(BaObjectOptions options = null)`](BizArk.Core.Data.BaObject.ctor)
 
 ## Properties
 * `public BaFieldList Fields { get; }` - Gets the fields in this object.
