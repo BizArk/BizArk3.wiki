@@ -12,30 +12,31 @@ The BaObject provides data validation. Validation rules are derived, where possi
 
 ## Examples
 This example demonstrates adding a validation rule to the Nbr field.  
+```c#
+var baObj = new Core.Data.BaObject(true, new { Nbr = 123, Str = (string)null });
+baObj.Fields["Nbr"].Validators.Range(0, 1000);
 
-	var baObj = new Core.Data.BaObject(true, new { Nbr = 123, Str = (string)null });
-	baObj.Fields["Nbr"].Validators.Range(0, 1000);
+baObj["Nbr"] = 1234;
 
-	baObj["Nbr"] = 1234;
-
-	// Prints "The field Nbr must be between 0 and 1000."
-	var errs = baObj.Validate();
-	foreach (var err in errs)
-		Console.WriteLine(err.ErrorMessage);
-
+// Prints "The field Nbr must be between 0 and 1000."
+var errs = baObj.Validate();
+foreach (var err in errs)
+	Console.WriteLine(err.ErrorMessage);
+```
 This example demonstrates using a custom validation rule.  
+```c#
+var baObj = new Core.Data.BaObject(true, new { Nbr = 123, Str = (string)null });
+baObj.Fields["Nbr"].Validators.Custom((val) =>
+{
+	// Only check integers. Leave other rules to deal with empty or invalid values.
+	if (!(val is int)) return true;
+	return ((int)val) != 1234;
+}, "Nbr cannot be 1234.");
 
-	var baObj = new Core.Data.BaObject(true, new { Nbr = 123, Str = (string)null });
-	baObj.Fields["Nbr"].Validators.Custom((val) =>
-	{
-		// Only check integers. Leave other rules to deal with empty or invalid values.
-		if (!(val is int)) return true;
-		return ((int)val) != 1234;
-	}, "Nbr cannot be 1234.");
+baObj["Nbr"] = 1234;
 
-	baObj["Nbr"] = 1234;
-
-	// Prints "Nbr cannot be 1234."
-	var errs = baObj.Validate();
-	foreach (var err in errs)
-		Console.WriteLine(err.ErrorMessage);
+// Prints "Nbr cannot be 1234."
+var errs = baObj.Validate();
+foreach (var err in errs)
+	Console.WriteLine(err.ErrorMessage);
+```
