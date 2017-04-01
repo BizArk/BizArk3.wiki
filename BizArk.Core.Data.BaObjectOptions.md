@@ -3,9 +3,9 @@
 Options for [BaObject](BizArk.Core.Data.BaObject).
 
 ## Constructors
-* [`public BaObjectOptions() : this(false, null)`](BizArk.Core.Data.BaObjectOptions.ctor)
-* [`public BaObjectOptions(bool strict) : this(strict, null)`](BizArk.Core.Data.BaObjectOptions.ctor)
-* [`public BaObjectOptions(object schema) : this(false, schema)`](BizArk.Core.Data.BaObjectOptions.ctor)
+* [`public BaObjectOptions()`](BizArk.Core.Data.BaObjectOptions.ctor)
+* [`public BaObjectOptions(bool strict)`](BizArk.Core.Data.BaObjectOptions.ctor)
+* [`public BaObjectOptions(object schema)`](BizArk.Core.Data.BaObjectOptions.ctor)
 * [`public BaObjectOptions(bool strict, object schema)`](BizArk.Core.Data.BaObjectOptions.ctor)
 
 
