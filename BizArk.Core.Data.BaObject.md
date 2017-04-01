@@ -42,27 +42,28 @@ BaObject also supports data validation. When created from a database object (suc
 ## Examples
 This example uses a simple anonymous type to initialize the schema. A real-world application is more likely to use an IDataReader or DataRow to initialize the schema.
 
-	var baObj = new Core.Data.BaObject(true, new { Nbr = 123, Str = (string)null });
-	baObj.Fields["Nbr"].Validators.Range(0, 1000);
-	dynamic obj = baObj;
-	
-	// Prints "Nbr: 123, Str: []"
-	Console.WriteLine($"Nbr: {obj.Nbr:N0}, Str: [{obj.Str}]"); 
+```c#
+var baObj = new Core.Data.BaObject(true, new { Nbr = 123, Str = (string)null });
+baObj.Fields["Nbr"].Validators.Range(0, 1000);
+dynamic obj = baObj;
 
-	obj.Nbr = 1234;
-	obj.Str = "Hello World";
-	
-	// Prints "Nbr: 1,234, Str: [Hello World]"
-	Console.WriteLine($"Nbr: {obj.Nbr:N0}, Str: [{obj.Str}]"); 
-	
-	// Prints "The field Nbr must be between 0 and 1000."
-	var errs = baObj.Validate();
-	foreach (var err in errs)
-		Console.WriteLine(err.ErrorMessage);
-		
-	// Throws an InvalidOperationException 
-	obj.Nbr = "Not a number!";
+// Prints "Nbr: 123, Str: []"
+Console.WriteLine($"Nbr: {obj.Nbr:N0}, Str: [{obj.Str}]"); 
 
+obj.Nbr = 1234;
+obj.Str = "Hello World";
+
+// Prints "Nbr: 1,234, Str: [Hello World]"
+Console.WriteLine($"Nbr: {obj.Nbr:N0}, Str: [{obj.Str}]"); 
+
+// Prints "The field Nbr must be between 0 and 1000."
+var errs = baObj.Validate();
+foreach (var err in errs)
+	Console.WriteLine(err.ErrorMessage);
+	
+// Throws an InvalidOperationException 
+obj.Nbr = "Not a number!";
+```
 ## BizArk.Data.SqlServer Project
 Although there are plenty of reasons to use this class as-is, it works really well with the `BizArk.Data.SqlServer` project. The SqlServer project includes a `BaTableObject` class that inherits from `BaObject` and is intended to wrap a database table schema. A `BaTableObject` can be saved to the database by calling `BaRepository.Save(BaTableObject)`. Only values that have been set after instantiating the object will be saved.
 
