@@ -8,7 +8,6 @@ Another benefit of BaObject is that you don't need to change your code when the 
 
 BaObject also supports data validation. When created from a database object (such as IDataReader or DataRow), it will automatically create the validation rules it has available (such as DataType, Required, MaxLength, etc). You can add additional validation rules as needed to the BaField objects. See [BizArk.Core.Data.BaObject Validation](BizArk.Core.Data.BaObject-Validation) for more information about validation.
 
-
 ## Interfaces Implemented
 * `IDynamicMetaObjectProvider` - Allows this object to be used as a dynamic object.
 * `IDictionary<string, object>` - Allows this object to be used as a property bag (a common type of object used throughout BizArk) without having to convert it.
@@ -63,6 +62,47 @@ foreach (var err in errs)
 	
 // Throws an InvalidOperationException 
 obj.Nbr = "Not a number!";
+```
+
+If you really want a strongly typed object, you can derive it from BaObject and use the BaObject to store the data. This gives you the best of both worlds (though now you have to support a strongly typed object).
+```c#
+public class MyObject : BaObject
+{
+	public MyObject() : base(true)
+	{
+		// Initialize the schema from this object, but don't get 
+		// default values (that would cause the class to call the 
+		// properties which would fail).
+		InitSchemaFromObject(this, false);
+
+		Fields["Name"].Validators
+			.Required()
+			.StringLength(10)
+			.Custom((val) =>
+			{
+				var name = val as string;
+				if (name.IsEmpty()) return true;
+				return !name[0].IsVowel(); // The name cannot start with a vowel.
+			});
+
+		Fields["Greeting"].Validators
+			.Required()
+			.StringLength(3, 10);
+	}
+
+	public string Name
+	{
+		get { return (string)this[nameof(Name)]; }
+		set { this[nameof(Name)] = value; }
+	}
+
+	public string Greeting
+	{
+		get { return (string)this[nameof(Greeting)]; }
+		set { this[nameof(Greeting)] = value; }
+	}
+
+}
 ```
 ## BizArk.Data.SqlServer Project
 Although there are plenty of reasons to use this class as-is, it works really well with the `BizArk.Data.SqlServer` project. The SqlServer project includes a `BaTableObject` class that inherits from `BaObject` and is intended to wrap a database table schema. A `BaTableObject` can be saved to the database by calling `BaRepository.Save(BaTableObject)`. Only values that have been set after instantiating the object will be saved.
