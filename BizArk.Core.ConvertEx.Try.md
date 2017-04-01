@@ -13,8 +13,10 @@ Attempts to convert the value to the specified type.
 	* `object convertedValue` - The converted value.
 
 ## Examples
-	int val;
-	if(ConvertEx.Try("123", out val))
-	{
-		// Do something amazing!
-	}
+```c#
+int val;
+if(ConvertEx.Try("123", out val))
+{
+	// Do something amazing!
+}
+```
