@@ -6,7 +6,7 @@ BaObject can be used without having to populate it from the database first. Just
 
 Another benefit of BaObject is that you don't need to change your code when the database schema changes. When BaObject is loaded from a database object (such as IDataReader or DataRow), it will simply take on the structure of whatever it is given. Send the object to the client as dynamic and don't worry about strongly typing data that is simply being pushed into and retrieved from a database.
 
-BaObject also supports data validation. When created from a database object (such as IDataReader or DataRow), it will automatically create the validation rules it has available (such as DataType, Required, MaxLength, etc). You can add additional validation rules as needed to the BaField objects.
+BaObject also supports data validation. When created from a database object (such as IDataReader or DataRow), it will automatically create the validation rules it has available (such as DataType, Required, MaxLength, etc). You can add additional validation rules as needed to the BaField objects. See [BizArk.Core.Data.BaObject Validation](BizArk.Core.Data.BaObject-Validation) for more information about validation.
 
 
 ## Interfaces Implemented
