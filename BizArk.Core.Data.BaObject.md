@@ -21,7 +21,7 @@ BaObject also supports data validation. When created from a database object (suc
 ## Properties
 * `public BaFieldList Fields { get; }` - Gets the fields in this object.
 * `public bool HasChanged { get; }` - Gets a value that determines if the object has changed.
-* `public BaObjectOptions Options { get; }` - Gets the options object used to create the BaObject.
+* `public BaObjectOptions Options { get; }` - Gets the options object used to create the BaObject. [See BaObjectOptions](BizArk.Core.Data.BaObjectOptions)
 * `public object this[string fldName]` - Gets or sets the value for the given field.
 
 ## Methods
