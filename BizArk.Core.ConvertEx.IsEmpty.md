@@ -2,8 +2,8 @@
 
 Checks to see if the value is empty. The value is empty if it is null, DBNull, or matches the MinValue, MaxValue, or Empty fields of the values type.
 
-`public bool IsEmpty(object value)`
-	* `object value` - The value to check if it is empty or not.
+`public bool IsEmpty(object value)`  
+* `object value` - The value to check if it is empty or not.
 
 
 ## Examples
