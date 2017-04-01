@@ -4,9 +4,10 @@ Returns an absolute path relative to the ExePath. This method works with both di
 
 **Example:**
 If your ExePath is `C:\Path\To\MyAwesomeTool.exe`...
+```c#
+var mypath = @"..\..\My\Other\Path";
+mypath = BizArk.Core.Application.GetPath(mypath);
 
-	var mypath = @"..\..\My\Other\Path";
-	mypath = BizArk.Core.Application.GetPath(mypath);
-	Console.WriteLine(mypath);
-
-Displays: `C:\My\Other\Path`
+// Prints "C:\My\Other\Path"
+Console.WriteLine(mypath);
+```
