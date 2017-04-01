@@ -21,3 +21,36 @@ This is a list of System.ComponentModel.DataAnnotations.ValidationAttribute obje
 * `public BaValidatorList StringLength(int max, string errMsg = null)` - Adds a StringLengthAttribute.
 * `public BaValidatorList StringLength(int min, int max, string errMsg = null)` - Adds a StringLengthAttribute.
 * `public BaValidatorList Url(string errMsg = null)` - Adds a UrlAttribute.
+
+## Examples
+```c#
+var baObj = new BaObject(true, new { Email = (string)null, Password = (string)null });
+
+baObj.Fields["Email"].Validators
+	.EmailAddress()
+	.Required();
+
+baObj.Fields["Password"].Validators
+	.StringLength(8, 250)
+	.Custom((val) =>
+	{
+		var pwd = val as string;
+		// Let other validation rules handle null or invalid type.
+		if (pwd == null) return true; 
+		// Super amazing password security logic here.
+		if (pwd.Equals("password", StringComparison.CurrentCultureIgnoreCase)) return false;
+		return true;
+	})
+	.Required();
+
+baObj["Email"] = "notanemail";
+baObj["Password"] = "password";
+
+var errs = baObj.Validate();
+
+// Prints...
+// The Email field is not a valid e-mail address.
+// The field Password is invalid.
+foreach (var err in errs)
+	Console.WriteLine(err.ErrorMessage);
+```
