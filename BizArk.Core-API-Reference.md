@@ -44,6 +44,7 @@ _NOTE: Each extension is in its own namespace. This allows each one to be added 
 * **[XmlExt](BizArk.Core.Extensions.XmlExt)** - Provides extension methods for processing Xml.
 
 ## BizArk.Core.Util
+* **[Bitmask](BizArk.Core.Util.Bitmask)** - Provides a simple way to work with a bitmask.
 * **[EqualityComparer](BizArk.Core.Util.EqualityComparer)** - Provides a way to compare two values using a lambda expression.
 * **[FileEx](BizArk.Core.Util.FileEx)** - Provides methods that are useful when working with files and directories.
 * **[FontUtil](BizArk.Core.Util.FontUtil)** - Provides helper methods for working with fonts. Especially useful for fonts embedded in the application.
