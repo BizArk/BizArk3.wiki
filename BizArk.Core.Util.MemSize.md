@@ -46,23 +46,30 @@ For more information on this, see http://en.wikipedia.org/wiki/Binary_prefix.
 ## Formatting MemSize
 There are a few methods used for formatting the value as a string. These can take a format string to tell MemSize how the value should be displayed.
 
-| Format | Description |
+The format string can include 3 different pieces of information: designator, precision, and designator modifier. The designator determines what size designator to use (see table below). Precision determines the number of decimal places to display (internally MemSize uses "N1" format for the number). The designator modifier (an *) tells the formatter to use SI designators for IEC formats. 
+
+The format string should look like this: `<designator>[<precision>][*]`
+
+#### Designators
+| Designator | Description |
 |--------|-------------|
+| bytes | Shows the total number of bytes |
 | IEC | Base 1024. Automatically determines which designator to use. (default) |
-| IEC* | IEC value, but uses the SI designator (eg, 2MB) |
 | SI | Base 1000. Automatically determines which designator to use. |
 | KB | Base 1000. Formatted value of TotalKilobytes. |
 | MB | Base 1000. Formatted value of TotalMegabytes. |
 | GB | Base 1000. Formatted value of TotalGigabytes. |
 | TB | Base 1000. Formatted value of TotalTerabytes. |
 | KiB | Base 1024. Formatted value of TotalKibibytes. |
-| KiB* | Base 1024. Formatted value of TotalKibibytes. Uses KB. |
 | MiB | Base 1024. Formatted value of TotalMebibytes. |
-| MiB* | Base 1024. Formatted value of TotalMebibytes. Uses MB. |
 | GiB | Base 1024. Formatted value of TotalGibibytes. |
-| GiB* | Base 1024. Formatted value of TotalGibibytes. Uses GB. |
 | TiB | Base 1024. Formatted value of TotalTebibytes. |
-| TiB* | Base 1024. Formatted value of TotalTebibytes. Uses TB. |
+
+#### Precision (number of decimal places)
+Adding a number after the size designator will display that number of decimal places. The default is 1. This value is ignored when the designator is "bytes" (bytes always display without decimal places). See the last example WriteLine below.
+
+#### Displaying the SI Designator for IEC Values
+If you wish to use the SI designator for IEC values, add an * to the end of the format (after the precision if included). This will display KB, MB, GB, and TB instead of KiB, MiB, GiB, or TiB. This is only used for IEC formats.
 
 ## Examples
 The following example assumes that File.txt is 3,456 bytes.
@@ -71,8 +78,14 @@ var fi = new FileInfo(@"C:\Path\To\My\File.txt");
 var mem = new MemSize(fi.Length);
 
 // Prints "File Size: 3.4 KiB"
-Console.WriteLine($"File Size: {mem}");
+Console.WriteLine($"File Size: {sz}");
+
+// Prints "File Size: 3.4 KB"
+Console.WriteLine($"File Size: {sz:IEC*}");
 
 // Prints "File Size: 3.5 KB"
-Console.WriteLine($"File Size: {mem:KB}");
+Console.WriteLine($"File Size: {sz:KB}");
+
+// Prints "File Size: 3.46 KB"
+Console.WriteLine($"File Size: {sz:KB2}");
 ```
