@@ -50,7 +50,6 @@ _NOTE: Each extension is in its own namespace. This allows each one to be added 
 * **[FontUtil](BizArk.Core.Util.FontUtil)** - Provides helper methods for working with fonts. Especially useful for fonts embedded in the application.
 * **[MemSize](BizArk.Core.Util.MemSize)** - This class represents the size for memory on a computer. Initialized by number of bytes.
 * **[MimeMap](BizArk.Core.Util.MimeMap)** - Provides a lookup service to get the MimeType based on a file extension. The default data comes from the Mime.Types file that is embedded in this project and the registry.
-* **[NameValue](BizArk.Core.Util.NameValue)** - Represents a named value.
 * **[ObjectDictionary](BizArk.Core.Util.ObjectDictionary)** - Wraps an object so it can be accessed via a dictionary interface using dot syntax like -> myobject.contacts["john"].Email
 * **[ObjectUtil](BizArk.Core.Util.ObjectUtil)** - Provides utility methods for working with objects.
 * **[Range](BizArk.Core.Util.Range)** - Represents a mathmatical range of values.
