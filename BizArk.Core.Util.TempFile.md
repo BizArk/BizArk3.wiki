@@ -21,7 +21,7 @@ Manages a temporary file. Deletes the file when disposed.
 ```c#
 using (var tmp = new TempFile())
 {
-	// File does not exist here.
+	// File does not exist yet.
 
 	tmp.Write("Hello World!");
 
