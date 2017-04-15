@@ -1,4 +1,3 @@
-# BizArk.BaCon
 BaCon stands for **B**iz**A**rk **Con**sole Application, which is a simple, but very powerful command-line parsing utility. Here are some features of the BaCon library.
 
 - **Automatic POCO Initialization** - POCO *(Plain Old CLR Object)* properties are automatically set from command-line arguments.
