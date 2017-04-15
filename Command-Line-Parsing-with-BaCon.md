@@ -1,5 +1,7 @@
 BaCon stands for **B**iz**A**rk **Con**sole Application, which is a simple, but very powerful command-line parsing utility. Here are some features of the BaCon library.
 
+[View the API reference](BizArk.ConsoleApp-API-Reference)
+
 - **Automatic POCO Initialization** - POCO *(Plain Old CLR Object)* properties are automatically set from command-line arguments.
 - **Automatic Help** - Help text is displayed automatically when the user requests it or there is an error. The text is nicely formatted. All you have to do is provide the description using the System.ComponentModel.DescriptionAttribute applied to your properties.
 - **Automatic Validation** - the command-line arguments are validated using System.ComponentModel.DataAnnotations validation attributes that you can apply to your properties. The validation messages show up in the help text as well so people will know what valid values the program accepts.
