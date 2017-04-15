@@ -1,6 +1,17 @@
 [Back to BizArk.Core API Reference](BizArk.Core-API-Reference)
 
-This class provides the ability to convert types beyond what is provided by the System.Convert class.
+This class provides the ability to convert types beyond what is provided by the System.Convert class. By default, the following strategies for converting values are tried in this order...
+
+1. **Null Value:** If the value is null, returns the default value for the requested type. Ex, `ConvertEx.To<int>(null)` return 0.
+2. **Assignable From:** If the value that was passed in can be assigned to the requested type, just returns the value with no conversion.
+3. **Enum:** Attempts to convert string or numbers to/from the enumeration type. `ConvertEx.To<MyEnum>("1")` returns the second enum value (if you didn't set values). `ConvertEx.To<MyEnum>("MyValue")` return MyEnum.MyValue if it exists in the enum.
+4. **String-to-Bool:** Converts strings to booleans using StringToBoolConversionStrategy.TrueValues array to determine true. Defaults to `["true", "t", "yes", "ok", "aye", "yep", "yea"]`. Everything else evaluates to false.
+5. **Convertible:** If the type of the value implements `IConvertible`, attempts to use that to convert the value to any of the types that `IConvertible` supports. (NOTE: This is the only type of conversion that Convert supports).
+6. **Type Converter:** Attempts to use `TypeConverters` to convert the value to/from the requested type.
+7. **Static Method:** Looks for a static method on the requested type that takes the value and returns an instance of the requested type. Will also look for a static method on the data type of the value for a static method that takes the value and returns the requested type. Ex, `public static MyToType FromMyValueType(value)`. 
+8. **Ctor:** Looks for a constructor on the requested type that takes the the value.
+9. **Convert Method:** Looks for an instance method on the value that starts with the word "To" and ends with the name of the requested data type and returns that type as well. Ex, `public MyToType ToMyToType()`.
+
 
 ## Static Methods
 * [`public static T GetDefaultEmptyValue<T>()`](BizArk.Core.ConvertEx.GetDefaultEmptyValue) - Gets the default value that represents empty for the given type.
