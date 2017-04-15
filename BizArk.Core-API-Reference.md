@@ -10,9 +10,6 @@ BizArk.Core contains classes to help build line-of-business applications.
 ## BizArk.Core.Collections
 * **[HashList](BizArk.Core.Collections.HashList)** - Represents a generic collection of key/value pairs. The enumerator returns the values in the order assigned.
 
-## BizArk.Core.Convert.Strategies
-* **[IConvertStrategy](BizArk.Core.Convert.Strategies.IConvertStrategy)** - Interface used to convert a value from one type to another.
-
 ## BizArk.Core.Data
 * **[BaField](BizArk.Core.Data.BaField)** - Contains the value and other information about a field.
 * **[BaFieldList](BizArk.Core.Data.BaFieldList)** - List of BizArk fields.
