@@ -7,7 +7,8 @@ BizArk.ConsoleApp contains classes to help build command-line applications.
 * **[BaConColor](BizArk.ConsoleApp.BaConColor)** - Provides an easy to use mechanism to change the color of the console, and then put it back when you are done.
 * **[BaConStartOptions](BizArk.ConsoleApp.BaConStartOptions)** - Start options for BaCon apps.
 * **[CmdLineArgAttribute](BizArk.ConsoleApp.CmdLineArgAttribute)** - Command-line argument attribute for BaCon apps.
-* **[CmdLineException](BizArk.ConsoleApp.CmdLineException)** - Base exception thrown for command-line parsing errors.
+* **CmdLineException** - Base exception thrown for command-line parsing errors.
+* **CmdLineArgException** - Exception with a specific property.
 * **[CmdLineOptions](BizArk.ConsoleApp.CmdLineOptions)** - Command-line options for BaCon apps.
 * **[CmdLineOptionsAttribute](BizArk.ConsoleApp.CmdLineOptionsAttribute)** - Attribute that can be applied to a command-line object to provide some additional information. Sending in an instance of CmdLineOptions to the parser will override these values.
 * **[IConsoleApp](BizArk.ConsoleApp.IConsoleApp)** - Interface used by BaCon to manage a conole app.
