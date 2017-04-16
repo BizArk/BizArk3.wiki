@@ -132,6 +132,16 @@ The help text also includes the data type for the argument, whether it is requir
 
 If you apply validation attributes from System.ComponentModel.DataAnnotations, the error messages for each of the validation attributes will also be displayed with the help text for the property. This is very useful in letting people know what the valid values are before they start plugging argument values in. However, you should try to make sure the messages make sense for both displaying as an actual error message and also for displaying as part of the help text.
 
+Here is a screenshot of what the help for the sample application looks like:
+
+![BaCon Help Sample](https://raw.githubusercontent.com/BizArk/BizArk3/master/BizArk.ConsoleApp.Sample/Screenshot_Help.png)
+
+To display help text, simply call it like this:
+
+```
+MySampleApp.exe /?
+```
+
 Validating Your Command-Line Arguments
 ======================================
 
