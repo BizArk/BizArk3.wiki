@@ -18,7 +18,7 @@ BizArk.ConsoleApp contains classes to help build command-line applications.
 * **[HelpGenerator](BizArk.ConsoleApp.CmdLineHelpGenerator.HelpGenerator)** - Generates help text for a command-line object.
 
 ## BizArk.ConsoleApp.Parser
-* **[AmbiguousNameException](BizArk.ConsoleApp.Parser.AmbiguousNameException)** - Exception raised when there are multiple arguments that match the name.
+* **AmbiguousNameException** - Exception raised when there are multiple arguments that match the name.
 * **[CmdLineParseResults](BizArk.ConsoleApp.Parser.CmdLineParseResults)** - The results from parsing command-line arguments.
 * **[CmdLineParseResults<T>](BizArk.ConsoleApp.Parser.CmdLineParseResults)** - Typed results from parsing command-line arguments.
 * **[CmdLineProperty](BizArk.ConsoleApp.Parser.CmdLineProperty)** - Represents a property that can be set via the command-line.
