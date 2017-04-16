@@ -1,6 +1,6 @@
 BizArk.ConsoleApp contains classes to help build command-line applications.
 
-[![NuGet](https://img.shields.io/nuget/v/BizArk.ConsoleApp.svg)](https://www.nuget.org/packages/BizArk.ConsoleApp)
+[![NuGet](https://img.shields.io/nuget/vpre/BizArk.ConsoleApp.svg)](https://www.nuget.org/packages/BizArk.ConsoleApp)
 
 ## BizArk.ConsoleApp
 * **[`BaCon`](BizArk.ConsoleApp.BaCon)** - Static class that provides utility methods for working with the console and BaCon apps.
