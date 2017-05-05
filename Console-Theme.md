@@ -13,3 +13,5 @@ static void Main(string[] args)
 	BaCon.Start<SampleConsoleApp>();
 }
 ```
+
+**NOTE:** Make sure the theme is initialized in Main before logging any messages or starting the console application.
