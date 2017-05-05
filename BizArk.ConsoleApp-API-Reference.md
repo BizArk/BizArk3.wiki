@@ -17,9 +17,21 @@ BizArk.ConsoleApp contains classes to help build command-line applications.
 ## BizArk.ConsoleApp.CmdLineHelpGenerator
 * **[`HelpGenerator`](BizArk.ConsoleApp.CmdLineHelpGenerator.HelpGenerator)** - Generates help text for a command-line object.
 
+## BizArk.ConsoleApp.Logging
+
+* **[`BaConConsoleLogger`](BizArk.ConsoleApp.Logging.BaConConsoleLogger)** - Logs messages to the console using colored text from `BaCon.Theme`.
+* **[`BaConFileLogger`](BizArk.ConsoleApp.Logging.BaConFileLogger)** - Logs messages to a file.
+* **[`BaConFormattedLogger`](BizArk.ConsoleApp.Logging.BaConFormattedLogger)** - Base class for handling formatted log messages.
+* **[`BaConLogger`](BizArk.ConsoleApp.Logging.BaConLogger)** - Base class used to provide logging capabilities.
+* **[`BaConLogLevel`](BizArk.ConsoleApp.Logging.BaConLogLevel)** - Log levels supported by BaCon.
+
 ## BizArk.ConsoleApp.Parser
 * **`AmbiguousNameException`** - Exception raised when there are multiple arguments that match the name.
 * **[`CmdLineParseResults`](BizArk.ConsoleApp.Parser.CmdLineParseResults)** - The results from parsing command-line arguments.
 * **[`CmdLineParseResults<T>`](BizArk.ConsoleApp.Parser.CmdLineParseResults_T)** - Typed results from parsing command-line arguments.
 * **[`CmdLineProperty`](BizArk.ConsoleApp.Parser.CmdLineProperty)** - Represents a property that can be set via the command-line.
 * **[`CmdLinePropertyBag`](BizArk.ConsoleApp.Parser.CmdLinePropertyBag)** - Collection of CmdLineProperty objects for a command-line object.
+
+## BizArk.ConsoleApp.Themes
+* **[`BaConTheme`](BizArk.ConsoleApp.Themes.BaConTheme)** - Provides the ability to modify the colors used by BaCon when displaying generated text to the console.
+
