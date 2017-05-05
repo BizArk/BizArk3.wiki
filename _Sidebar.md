@@ -6,3 +6,4 @@
 * [Data Type Conversions](BizArk.Core.ConvertEx)
 * [Command-Line Parsing](Command-line-Parsing-with-BaCon)
 * [Console Logging](Console-Logging)
+* [Console Theme](Console-Theme)
