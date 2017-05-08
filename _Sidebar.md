@@ -1,6 +1,7 @@
 ## API Reference
 
 * [Home](Home)
+----------------------------------------------------
 * [BizArk.Core API Reference](BizArk.Core-API-Reference)
 * [Data Type Conversions](BizArk.Core.ConvertEx)
 ----------------------------------------------------
