@@ -111,4 +111,4 @@ static void Main(string[] args)
 
 # Theme Support
 
-`BaConConsoleLogger` uses `BaConTheme` for color support. You can create your own theme if you wish to change the colors that `BaConConsoleLogger` uses to output log messages.
+`BaConConsoleLogger` uses `BaConTheme` for color support. You can [create your own theme](Console-Theme) if you wish to change the colors that `BaConConsoleLogger` uses to output log messages.
