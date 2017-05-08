@@ -7,3 +7,4 @@
 * [Command-Line Parsing](Command-line-Parsing-with-BaCon)
 * [Console Logging](Console-Logging)
 * [Console Theme](Console-Theme)
+* [Console Exit Codes](Console-Exit-Codes)
