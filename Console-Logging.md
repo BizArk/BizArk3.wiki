@@ -1,4 +1,4 @@
-BaCon provides a very simple and easy to use and customize logging platform. By default, when you use the BaCon logging methods, you will get automatic colored output on the console. BaCon also supports a simple file logger. 
+BaCon provides a very simple, easy to use, and customizable logging platform. By default, when you use the BaCon logging methods, you will get automatic colored output on the console. BaCon also supports a simple file logger. 
 
 **NOTE:** The BaCon logging libraries are not intended to compete with more robust logging libraries that are available (such as [NLog](http://nlog-project.org/)). It is only designed to help support simple logging in console applications. If you do use a more robust logging platform, you can create a custom logger with only a few lines of code to send BaCon log messages to the platform of your choice.
 
