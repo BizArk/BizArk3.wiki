@@ -16,9 +16,9 @@ Static class that provides utility methods for working with the console and BaCo
 
 		
 ## Static Methods
-* [`public static CmdLineParseResults<T> ParseArgs<T>(CmdLineOptions options = null) where T : new()`](BizArk.ConsoleApp.BaCon.CmdLineParseResults) -  Parses the default command-line arguments, retrieved from Environment.GetCommandLineArgs() (ignores the first argument which is the path). Also supports Click-Once deployed URL arguments.
+* [`public static CmdLineParseResults<T> ParseArgs<T>(CmdLineOptions options = null) where T : new()`](BizArk.ConsoleApp.BaCon.CmdLineParseResults) -  Parses the default command-line arguments, retrieved from Environment.GetCommandLineArgs() (ignores the first argument which is the path). Also supports querystring arguments.
 * [`public static CmdLineParseResults<T> ParseArgs<T>(IEnumerable<string> args, CmdLineOptions options = null) where T : new()`](BizArk.ConsoleApp.BaCon.CmdLineParseResults) -  Parses the supplied command-line arguments.
-* [`public static CmdLineParseResults<T> ParseArgs<T>(string queryString, CmdLineOptions options = null) where T : new()`](BizArk.ConsoleApp.BaCon.CmdLineParseResults) -  Parses a querystring as command-line arguments. Useful for Click-Once apps that are started from a URL.
+* [`public static CmdLineParseResults<T> ParseArgs<T>(string queryString, CmdLineOptions options = null) where T : new()`](BizArk.ConsoleApp.BaCon.CmdLineParseResults) -  Parses a querystring as command-line arguments. Useful for ClickOnce apps that are started from a URL.
 * [`public static void WriteError(Exception ex)`](BizArk.ConsoleApp.BaCon.WriteError) -  Displays the exception to the console.
 * [`public static void WriteHelp(CmdLineParseResults results)`](BizArk.ConsoleApp.BaCon.WriteHelp) -  Displays the help for the command-line object.
 * [`public static void WriteLine(string value = null, ConsoleColor? color = null, string indent1 = "", string indentN = "")`](BizArk.ConsoleApp.BaCon.WriteLine) -  Writes the value to the console using the given options.
