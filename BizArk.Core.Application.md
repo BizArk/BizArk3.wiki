@@ -3,8 +3,6 @@
 Provides easy access to information about the currently running application.
 
 ## Static Properties
-* `public static bool ClickOnceDeployed { get; }` - Gets a value that determines if the application was deployed via ClickOnce.
-* `public static string ClickOnceUrl { get; }` - Gets the URL used for click-once deployed apps.
 * `public static string Company { get; }` - Gets the company name of the executing assembly from AssemblyCompanyAttribute.
 * `public static string Copyright { get; }` - Gets the copyright of the executing assembly from AssemblyCopyrightAttribute.
 * `public static string Description { get; }` - Gets the description of the executing assembly from AssemblyDescriptionAttribute.
