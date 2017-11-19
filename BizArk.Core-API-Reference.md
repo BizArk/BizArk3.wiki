@@ -44,7 +44,6 @@ _NOTE: Each extension is in its own namespace. This allows each one to be added 
 * **[`Bitmask`](BizArk.Core.Util.Bitmask)** - Provides a simple way to work with a bitmask.
 * **[`EqualityComparer`](BizArk.Core.Util.EqualityComparer)** - Provides a way to compare two values using a lambda expression.
 * **[`FileEx`](BizArk.Core.Util.FileEx)** - Provides methods that are useful when working with files and directories.
-* **[`FontUtil`](BizArk.Core.Util.FontUtil)** - Provides helper methods for working with fonts. Especially useful for fonts embedded in the application.
 * **[`MemSize`](BizArk.Core.Util.MemSize)** - This class represents the size for memory on a computer. Initialized by number of bytes.
 * **[`MimeMap`](BizArk.Core.Util.MimeMap)** - Provides a lookup service to get the MimeType based on a file extension. The default data comes from the Mime.Types file that is embedded in this project and the registry.
 * **[`ObjectDictionary`](BizArk.Core.Util.ObjectDictionary)** - Wraps an object so it can be accessed via a dictionary interface using dot syntax like -> myobject.contacts["john"].Email
