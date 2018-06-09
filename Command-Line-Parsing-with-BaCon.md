@@ -14,6 +14,7 @@ BaCon stands for **B**iz**A**rk **Con**sole Application, which is a simple, but 
 - **Use Flags** - Boolean properties can be set simply by defining the name. If you want to set the property to false, just place a dash (-) immediately after the name (me.exe /MyFlag-).
 - **Customize the Parser** - Easily customize the way the BaCon parser reads the command-line. Use a different prefix to find the argument names and use an assignment operator to denote the value. So instead of the default [me.exe /Name Value] you can do this instead [me.exe -Name=Value].
 - **Displays App Title and Description** - Displays the title, version, and description of the application when the application starts. These are set in the project properties -> Application -> Assembly Information (or you can set it directly in AssemblyInfo.cs).
+- **Enum Defined Exit Codes** - Create your own enumeration with exit codes. These exit codes will automatically be found and displayed in help.
 
 A Simple POCO Example
 =====================
