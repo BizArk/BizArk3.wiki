@@ -1,6 +1,6 @@
 [Back to BizArk.Data API Reference](BizArk.Data-API-Reference)
 
-Builds a complex SELECT SqlCommand object. Supports paging, COUNT, and TOP as well.
+Builds a complex SELECT SqlCommand object. Supports paging, COUNT, TOP, and DISTINCT.
 
 _NOTE: Table and field names can contain aliases. This class does not provide any logic to prevent invalid names or aliases. It is simply a way to create a complex SELECT statement that can be easily controlled with business logic without having to resort to messy string concatenation._
 
