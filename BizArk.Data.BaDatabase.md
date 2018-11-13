@@ -34,6 +34,8 @@ NOTE: This is an abstract base class. To connect to a database, either use [`Sql
 * `public async Task<BaTransaction> BeginTransactionAsync()` - Asynchronous version of `BeginTransaction`.
 * `public void TryTransaction(Action batch)` - Creates a transaction and executes the batch within it. If a deadlock is detected, rolls the transaction back and tries again (calling the `batch` method).
 * `public async void TryTransactionAsync(Func<Task> batch)` - Asynchronous version of `TryTransaction`.
+* `public T TryTransaction<T>(Func<T> txn)` - Creates a transaction and executes the batch within it. If a deadlock is detected, rolls the transaction back and tries again. Returns the value returned from the batch.
+* `public async Task<T> TryTransactionAsync<T>(Func<Task<T>> txn)` - Asynchronous version of `TryTransaction<T>`.
 
 ## Utility Methods
 * `protected virtual void PrepareCommand(DbCommand cmd)` - Called from `ExecuteCommand` before executing it. Override in order to do something with the command before it is executed. _NOTE: Base method does nothing._
