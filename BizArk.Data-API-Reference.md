@@ -3,7 +3,7 @@ BizArk.Data contains classes to provide a simple and consistent way to access da
 [![NuGet](https://img.shields.io/nuget/vpre/BizArk.Data.svg)](https://www.nuget.org/packages/BizArk.Data)
 
 ## BizArk.Data
-* **[`BaDatabase`](BizArk.Data.BaDatabase)** - Abstract base class for working with databases. Encapsulates the connection object and provides some basic methods for accessing the database that are similar to what is found directly on DbCommand, such as `ExecuteNonQuery`, `ExecuteScalar`, and `ExecuteReader`. There are async versions of these methods as well.
+* **[`BaDatabase`](BizArk.Data.BaDatabase)** - Abstract base class for working with databases. Encapsulates the `DbConnection` object and manages the lifetime of it, including closing it and recreating it as necessary. Provides some basic methods for accessing the database that are similar to what is found directly on DbCommand, such as ExecuteNonQuery, ExecuteScalar, and ExecuteReader. There are async versions of these methods as well.
 * **[`BaTableObject`](BizArk.Data.BaTableObject)** - Derived from [`BaObject`](BizArk.Core.Data.BaObject). Provides a container for working with database tables in an ORM-like fashion.
 * **[`BaTransaction`](BizArk.Data.BaTransaction)** - A wrapper around DbTransaction to make working with transactions simpler. Can only be created by calling `BaDatabase.BeginTransaction`.
 
