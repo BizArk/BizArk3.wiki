@@ -10,3 +10,4 @@
 * [Console Logging](Console-Logging)
 * [Console Theme](Console-Theme)
 * [Console Exit Codes](Console-Exit-Codes)
+* [BizArk Database API Reference](BizArk.Data-API-Reference)
