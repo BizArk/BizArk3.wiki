@@ -6,6 +6,8 @@ BizArk.Data contains classes to provide a simple and consistent way to access da
 * **[`BaDatabase`](BizArk.Data.BaDatabase)** - Abstract base class for working with databases. Encapsulates the `DbConnection` object and manages the lifetime of it, including closing it and recreating it as necessary. Provides some basic methods for accessing the database that are similar to what is found directly on DbCommand, such as ExecuteNonQuery, ExecuteScalar, and ExecuteReader. There are async versions of these methods as well.
 * **[`BaTableObject`](BizArk.Data.BaTableObject)** - Derived from [`BaObject`](BizArk.Core.Data.BaObject). Provides a container for working with database tables in an ORM-like fashion.
 * **[`BaTransaction`](BizArk.Data.BaTransaction)** - A wrapper around DbTransaction to make working with transactions simpler. Can only be created by calling `BaDatabase.BeginTransaction`.
+* **[`ISupportBaDatabase`](BizArk.Data.ISupportBaDatabase)** - Provides a way to get a database instance from the object. Useful for passing a single BaDatabase instance around.
+* **[`IBaRepository`](BizArk.Data.IBaRepository)** - Provides a convenient mechanism to hook extension methods up to the BaDatabase class or any class that implements this interface. This encourages the use of stateless repository methods, which is considered a best practice.
 
 ## BizArk.Data.Extensions
 _NOTE: Each extension is in its own namespace. This allows each one to be added individually._
