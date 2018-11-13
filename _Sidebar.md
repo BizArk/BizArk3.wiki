@@ -3,11 +3,11 @@
 * [Home](Home)
 ----------------------------------------------------
 * [BizArk.Core API Reference](BizArk.Core-API-Reference)
-* [Data Type Conversions](BizArk.Core.ConvertEx)
-----------------------------------------------------
 * [BizArk.ConsoleApp API Reference](BizArk.ConsoleApp-API-Reference)
+* [BizArk.Data API Reference](BizArk.Data-API-Reference)
+----------------------------------------------------
+* [Data Type Conversions](BizArk.Core.ConvertEx)
 * [Command-Line Parsing](Command-line-Parsing-with-BaCon)
 * [Console Logging](Console-Logging)
 * [Console Theme](Console-Theme)
 * [Console Exit Codes](Console-Exit-Codes)
-* [BizArk.Data API Reference](BizArk.Data-API-Reference)
