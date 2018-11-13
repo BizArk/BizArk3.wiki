@@ -20,7 +20,6 @@ _NOTE: Each extension is in its own namespace. This allows each one to be added 
 
 ## BizArk.Data.SqlServer
 * **[`SelectCmdBuilder`](BizArk.Data.SqlServer.SelectCmdBuilder)** - Builds a complex SELECT SqlCommand object.
-* **[`SqlParameterList`](BizArk.Data.SqlServer.SqlParameterList)** - Used in `SelectCmdBuilder` to hold parameters while building the command.
 * **[`SqlServerDatabase`](BizArk.Data.SqlServer.SqlServerDatabase)** - Derived from `BaDatabase` to support Microsoft Sql Server.
 * **[`SqlServerDbFactory`](BizArk.Data.SqlServer.SqlServerDbFactory)** - Factory class for building `SqlServerDatabase` objects. Intended for use with `BaDatabase.Register()`.
 
