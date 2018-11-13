@@ -21,8 +21,8 @@ _NOTE: Table and field names can contain aliases. This class does not provide an
 
 ## Methods
 * `public SqlCommand Build()` - Creates the command that will return all of the results.
-* `public SqlCommand BuildCounter()` - Creates a command that will tell you how many results there are for this SQL.
 * `public SqlCommand Build(int skip, int take)` - Creates a command that will return a single page of results.
+* `public SqlCommand BuildCounter()` - Creates a command that will tell you how many results there are for this SQL.
 
 ## Example
 ```c#
