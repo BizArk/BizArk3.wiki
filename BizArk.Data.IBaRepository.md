@@ -32,7 +32,7 @@ namespace Examples
 
 }
 
-
+// Wrap the repository class in a unique namespace to prevent all extension methods showing up.
 namespace Examples.PersonRepositoryExt
 {
 	public static class PersonRepositoryExt
