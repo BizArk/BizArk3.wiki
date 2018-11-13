@@ -2,5 +2,5 @@
 
 Derived from `BaDatabase` to support Microsoft Sql Server. 
 
-_NOTE: Provides no additional properties or methods from `BaDatabase`.
+_NOTE: Provides no additional properties or methods from `BaDatabase`._
 
