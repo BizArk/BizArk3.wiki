@@ -20,6 +20,7 @@ Create strongly-typed database objects by inheriting from this class and expose 
 _Strongly typed implementation of BaTableObject._
 
 ```c#
+using BizArk.Core.DataAnnotations;
 using BizArk.Data;
 using BizArk.Data.SqlServer.BaTableExt;
 using System;
@@ -32,7 +33,15 @@ public class Person : BaTableObject
 	public Person()
 		: base(GetSchema(), true)
 	{
-
+		var fld = base.Fields[nameof(FirstName)];
+		var validator = new CustomAttribute(value =>
+		{
+			var valstr = value as string;
+			if (valstr == "Bart") return false;
+			return true;
+		});
+		validator.ErrorMessage = "Name cannot be \"Bart\"";
+		fld.Validators.Add(validator);
 	}
 
 	private static DataTable sSchema;
