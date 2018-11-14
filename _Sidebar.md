@@ -11,4 +11,4 @@
 * [Console Logging](Console-Logging)
 * [Console Theme](Console-Theme)
 * [Console Exit Codes](Console-Exit-Codes)
-* [Getting Started with BizArk Data](BizArk-Data-Getting-Started-Guide)
+* [Getting Started with BizArk Data](Getting-Started-With-BizArk-Data)
