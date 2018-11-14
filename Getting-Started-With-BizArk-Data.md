@@ -3,6 +3,8 @@ The BizArk.Data project provides a way to interact with data in a non-ORM way. O
 ## Start with `BaDatabase`
 [`BaDatabase`](BizArk.Data.BaDatabase) is the core class of the BizArk Data project. It encapsulates the database connection and manages it's lifetime. If certain errors are detected, such as deadlock, the connection can be recreated and the command or transaction can be automatically tried again. 
 
+The class is agnostic to database vendors, as long as the vendor provides classes that inherit from DbConnection, DbCommand, and DbTransaction. There is a Microsoft Sql Server implementation of the `BaDatabase` class named [`SqlServerDatabase`](BizArk.Data.SqlServer.SqlServerDatabase). Supporting a new vendor only takes a few lines of code, so don't shy away just because BizArk Data doesn't support your vendor.
+
 ### Register `BaDatabase` factories
 One way to create a new database instance is to use the factory register. `BaDatabase` provides a method to register a named factory method (which can be a lambda). You would register factory methods during the application startup. When you need a new instance, you pass the same name into the `Create()` method and a new instance is created for you.
 
@@ -69,7 +71,27 @@ The easiest way to get data out of the database if you are using strongly-typed 
 using (var db = BaDatabase.Create("MyDatabase"))
 {
 	var cmd = new SqlCommand("SELECT * FROM Person");
-	var p = db.GetObject<Person>(cmd);
+	var people = db.GetObjects<Person>(cmd);
+}
+```
+
+If you don't need strongly-typed objects, it's even easier. I've found that working with dynamics when you are simply reading data out of the database and pushing them into your UI is much simpler. Save the strongly-typed classes for areas where there is significant business logic. This leaves you with far less code to maintain and there are opportunities to do minor patches without having to recompile. For example, if you are using ASP.Net MVC and have a Razor view page where you need to quickly expose a new field from the database, you just need to add the field to the stored procedure (we frequently use stored procedures for this reason) then add it to the `cshtml` page and push those update out. Obviously a full build is recommended, but this ability has saved my team from having to do an expensive full build/release cycle on a few occassions, and has made the business folks happy that we could accommodate their request so quickly (or customer service if it was a bug fix).
+
+```c#
+using (var db = BaDatabase.Create("MyDatabase"))
+{
+	var cmd = new SqlCommand("SELECT * FROM Person");
+	var people = db.GetDynamics(cmd);
+}
+```
+
+### Using Stored Procedures
+Many organizations use stored procedures to access and udpate data. The [`BaDatabaseSproc`](BizArk.Data.Extensions.BaDatabaseSproc) class provides extension methods for working with stored procedures. It includes methods for extraction, as well as basic CRUD methods.
+
+```c#
+using (var db = BaDatabase.Create("MyDatabase"))
+{
+	var bart = db.GetDynamic("MyPeopleSproc", new { Id = 1003 });
 }
 ```
 
@@ -82,8 +104,11 @@ Since this class encapsulates a connection, it should be used with similar cauti
 - Only use a `BaDatabase` instance on the thread that created it. Use caution when using the async versions of the methods since simultaneous calls to the database might cause exceptions.
 
 ## BizArk Table Objects
-There are parts of BizArk Data that are ORM-like. [`BaTableObject`](BizArk.Data.BaTableObject) can serve many of the same functions as an ORM, but is designed to be scalable and easy to work with. 
+There are parts of BizArk Data that are ORM-like. [`BaTableObject`](BizArk.Data.BaTableObject) can serve many of the same functions as an ORM, but is designed to be scalable and easy to work with.
 
+- Can be loaded from any arbitrary SQL, including stored procedures, or whatever else returns data from your database.
+- Doesn't impose restrictions on your data. Can adapt to changes without recompiling (though a restart might be needed if the changes to the schema are needed).
+- Does not try to update your database schema.
 - There is no need to load the object from the database just to update a couple fields and save it.
 - An object can be partially loaded. You don't need to get every field out of the database, nor do you need to create custom models just for slightly different functionality. Trying to get a field that isn't loaded can be set to throw an exception so you know when you have broken the contract.
 - The extension class [`SqlServerBaTableExt`](BizArk.Data.SqlServer.Extensions.SqlServerBaTableExt) has methods available to allow you to fetch, save, and remove records from the database using `BaTableObject`.
