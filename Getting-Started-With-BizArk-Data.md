@@ -32,6 +32,47 @@ using (var db = BaDatabase.Create("MyDatabase"))
 }
 ```
 
+### Extracting Data from the Database
+BizArk Data provides a number of ways to extract data from the database. The method `BaDatabase.ExecuteReader()` forms the basis of all the other extension methods for extracting data. It takes a `DbCommand` and a function that is called for every row in the DbDataReader, at least until it returns false, then it stops reading.
+
+The function can be a lambda or any other method that takes a single DbDataReader as an argument. This function is only responsible for reading the data from the row it is currently on. You should not call any methods on the `DbDataReader` that might increment the row.
+
+```c#
+using (var db = BaDatabase.Create("MyDatabase"))
+{
+	var cmd = new SqlCommand("SELECT * FROM Person");
+	var people = new List<Person>();
+	db.ExecuteReader(cmd, (rdr) =>
+	{
+		var p = new Person()
+		{
+			Id = rdr.GetInt32(0),
+			FirstName = rdr.GetString(1),
+			LastName = rdr.GetString(2),
+			BirthDate = rdr.GetDateTime(3)
+		};
+		people.Add(p);
+
+		return true;
+	});
+}
+```
+
+### Extracting Data Using Extraction Extension Methods
+This example shows reading data from the `DbDataReader`, but you can see there are some complexities that you might not want to deal with. BizArk Data provides extension methods to help with this.
+
+The most basic is `BizArk.Core.Extensions.DataExt.DataExt`. This class is actually in `BizArk.Core`, but is available if you are using `BizArk.Data`. It provides simple typed methods for getting data from an `IDataReader` using the field name (ex: `LastName = rdr.GetString("LastName")`). 
+
+The easiest way to get data out of the database if you are using strongly-typed objects is to use the extension methods available in `BizArk.Data.ExtractExt`. The `GetObject<T>()` and `GetObjects<T>()` methods will automatically populate properties of the model that match with fields in the `DbDataReader`. If the fields don't match, you can pass in a lambda method to manually set the fields.
+
+```c#
+using (var db = BaDatabase.Create("MyDatabase"))
+{
+	var cmd = new SqlCommand("SELECT * FROM Person");
+	var p = db.GetObject<Person>(cmd);
+}
+```
+
 ### `BaDatabase` Recommended Practices
 Since this class encapsulates a connection, it should be used with similar caution as the `DbConnection` object it encapsulates. 
 
