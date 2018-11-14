@@ -103,6 +103,52 @@ Since this class encapsulates a connection, it should be used with similar cauti
 - Use `BaDatabase.TryTransaction()` instead of `BaDatabase.BeginTransaction()`. `TryTransaction()` provides some additional features, such as deadlock detection with automatic retry. Also, you don't need to worry about calling `Commit()` or `Rollback()`, they are handled for you.
 - Only use a `BaDatabase` instance on the thread that created it. Use caution when using the async versions of the methods since simultaneous calls to the database might cause exceptions.
 
+## Use a Repository Layer
+The repository pattern allows you to extract database logic from your code. I have found that keeping this layer as dumb as possible works best. By this, I mean there should be no business logic in your repository. Any conditional logic in the repository would be considered a [code smell](https://en.wikipedia.org/wiki/Code_smell). By doing this, you don't confuse the code that need to handle validation or other types of business logic with setting SQL commands.
+
+BizArk data supports the repository pattern by having `BaDatabase` implement [`IBaRepository`](BizArk.Data.IBaRepository). This interface has no methods or properties, it is intended solely to provide an interface to hang extension methods off of. When you implement this pattern, you would store the `BaDatabase` as an `IBaRepository` and implement a static class with extension methods that call into your database.
+
+```c#
+using BizArk.Data.Examples.MyRepository;
+using BizArk.Data.Sproc;
+
+namespace BizArk.Data.Examples
+{
+	public class RepositoryDriver
+	{
+
+		public void ExtensionRepository()
+		{
+			using (var db = BaDatabase.Create("MyDatabase"))
+			{
+				IBaRepository rep = db;
+				rep.GetPerson(1002);
+			}
+		}
+
+	}
+
+	namespace MyRepository
+	{
+
+		public static class MyRepository
+		{
+			public static Person GetPerson(this IBaRepository rep, int Id)
+			{
+				return rep.DB.GetObject<Person>("GetPersonSproc", new { Id });
+			}
+		}
+
+	}
+}
+```
+
+By implementing this as extension methods, you don't fall into the trap of storing state in the repository (state is a code smell) and you can easily import multiple repositories to get the methods you need.
+
+If you prefer, you can also implement this pattern using custom classes. If you do this, it is recommended that you, at least, implement the `ISupportBaDatabase` interface. This interface can be passed around so that it is easy to get to the `BaDatabase` instance. This is useful for sharing the instance. For this reason, you will probably want to include a constructor for your custom repository classes that takes an `ISupportBaDatabase` parameter.
+
+I typically keep my business logic in either an ASP.Net MVC controller or in a "manager" class which can act as a facade to more complex business rules if I need to share it amongst multiple locations in code. Either way, keeping the SQL out of your business logic and business logic out of your SQL will help keep the code in both layers maintainable.
+
 ## BizArk Table Objects
 There are parts of BizArk Data that are ORM-like. [`BaTableObject`](BizArk.Data.BaTableObject) can serve many of the same functions as an ORM, but is designed to be scalable and easy to work with.
 
@@ -125,3 +171,10 @@ using (var db = BaDatabase.Create("MyDatabase"))
 	db.Save(p);
 }
 ```
+
+## Recommended Practices
+These are practices that I've found useful when working with BizArk Data.
+
+- Store the `BaDatabase` instance as an `IBaRepository` and create extension methods that extend `IBaRepository`.
+- Do not implement any business logic in your repository layer. The repository layer should simply prepare SQL statements and process their result so calling code doesn't need to deal with anything database specific.
+- Use dynamics when simply passing data to the UI or out of an API. Using strongly-typed objects when dealing with complex business logic.
