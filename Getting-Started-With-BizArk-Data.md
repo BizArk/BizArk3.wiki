@@ -8,32 +8,6 @@ The class is agnostic to database vendors, as long as the vendor provides classe
 ### Register `BaDatabase` factories
 One way to create a new database instance is to use the factory register. `BaDatabase` provides a method to register a named factory method (which can be a lambda). You would register factory methods during the application startup. When you need a new instance, you pass the same name into the `Create()` method and a new instance is created for you.
 
-### Using Transactions
-Transactions are a great way to ensure that all database updates happen or none of them do. `BaDatabase` provides some methods to make working with transactions a little easier.
-
-`BaDatabase.BeginTransaction()` starts a transaction off of the current connection. The transaction is stored in `BaDatabase` and used for every command that is executed against it. The method returns a `BaTransaction` object that you can put into a using statement to automatically handle rolling back the transaction if `Commit()` is not called.
-
-```c#
-using (var db = BaDatabase.Create("MyDatabase"))
-using (var trans = db.BeginTransaction())
-{
-	// Some complex database updates
-	trans.Commit();
-}
-```
-
-As great as `BeginTransaction()` is, it doesn't deadlock detection and retry. For deadlock detection and retry, use `TryTransaction()` instead. This method will automatically create the transaction and commit it for you. If there is an exception, it will roll the transaction back then rethrow the exception. If a deadlock is detected, the database connection is reset and the transaction will be retried up to the number of times specified in `BaDatabase.RetriesOnDeadlock` property (defaults from the `BaDatabase.DefaultRetriesOnDeadlock` static property).
-
-```c#
-using (var db = BaDatabase.Create("MyDatabase"))
-{
-	db.TryTransaction(() =>
-	{
-		// Some complex database updates
-	});
-}
-```
-
 ### Extracting Data from the Database
 BizArk Data provides a number of ways to extract data from the database. The method `BaDatabase.ExecuteReader()` forms the basis of all the other extension methods for extracting data. It takes a `DbCommand` and a function that is called for every row in the DbDataReader, at least until it returns false, then it stops reading.
 
@@ -92,6 +66,32 @@ Many organizations use stored procedures to access and udpate data. The [`BaData
 using (var db = BaDatabase.Create("MyDatabase"))
 {
 	var bart = db.GetDynamic("MyPeopleSproc", new { Id = 1003 });
+}
+```
+
+### Using Transactions
+Transactions are a great way to ensure that all database updates happen or none of them do. `BaDatabase` provides some methods to make working with transactions a little easier.
+
+`BaDatabase.BeginTransaction()` starts a transaction off of the current connection. The transaction is stored in `BaDatabase` and used for every command that is executed against it. The method returns a `BaTransaction` object that you can put into a using statement to automatically handle rolling back the transaction if `Commit()` is not called.
+
+```c#
+using (var db = BaDatabase.Create("MyDatabase"))
+using (var trans = db.BeginTransaction())
+{
+	// Some complex database updates
+	trans.Commit();
+}
+```
+
+As great as `BeginTransaction()` is, it doesn't deadlock detection and retry. For deadlock detection and retry, use `TryTransaction()` instead. This method will automatically create the transaction and commit it for you. If there is an exception, it will roll the transaction back then rethrow the exception. If a deadlock is detected, the database connection is reset and the transaction will be retried up to the number of times specified in `BaDatabase.RetriesOnDeadlock` property (defaults from the `BaDatabase.DefaultRetriesOnDeadlock` static property).
+
+```c#
+using (var db = BaDatabase.Create("MyDatabase"))
+{
+	db.TryTransaction(() =>
+	{
+		// Some complex database updates
+	});
 }
 ```
 
