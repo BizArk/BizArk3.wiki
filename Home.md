@@ -2,8 +2,6 @@ Welcome to BizArk, version 3!
 
 [![Build status](https://ci.appveyor.com/api/projects/status/f81pjw7ggnw8ro61/branch/master?svg=true)](https://ci.appveyor.com/project/BizArk/bizark3/branch/master)
 
-Release Notes
-
 ## History
 The BizArk project was started in the mid 2000's as a private library of useful functionality for line-of-business applications. In 2009, the project was made public on [CodePlex](https://bizark.codeplex.com/) in order to share the code as-is with the world. BizArk was released for the first time as a compiled package via NuGet in 2011.
 
