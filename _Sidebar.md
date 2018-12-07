@@ -1,6 +1,7 @@
 ## API Reference
 
 * [Home](Home)
+* [Release Notes](BizArk-Release-Notes)
 ----------------------------------------------------
 * [BizArk.Core API Reference](BizArk.Core-API-Reference)
 * [BizArk.ConsoleApp API Reference](BizArk.ConsoleApp-API-Reference)
